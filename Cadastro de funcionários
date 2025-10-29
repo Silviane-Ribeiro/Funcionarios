@@ -1,0 +1,74 @@
+# Sistema simples de gerenciamento de funcionários
+
+# Lista para armazenar os funcionários
+funcionarios = []
+
+
+def adicionar_funcionario(lista, nome, cargo, salario, data_admissao):
+    """
+    Adiciona um novo funcionário à lista.
+    Cada funcionário é representado por um dicionário.
+    """
+    funcionario = {
+        "nome": nome,
+        "cargo": cargo,
+        "salario": salario,
+        "data_admissao": data_admissao
+    }
+    lista.append(funcionario)
+    print(f"\n Funcionário '{nome}' adicionado com sucesso!")
+
+
+def listar_funcionarios(lista):
+    """Exibe todos os funcionários cadastrados."""
+    if not lista:
+        print("\n Nenhum funcionário cadastrado.\n")
+        return
+
+    print("\n--- Lista de Funcionários ---")
+    for i, f in enumerate(lista, start=1):
+        print(f"\nFuncionário {i}:")
+        print(f"  Nome: {f['nome']}")
+        print(f"  Cargo: {f['cargo']}")
+        print(f"  Salário: R$ {f['salario']:.2f}")
+        print(f"  Data de Admissão: {f['data_admissao']}")
+    print("\n-------------------------------")
+
+
+def buscar_funcionario_por_nome(lista, nome_busca):
+    """Busca e exibe os dados de um funcionário pelo nome."""
+    encontrado = False
+    for f in lista:
+        if nome_busca.lower() in f["nome"].lower():
+            print("\n Funcionário encontrado:")
+            print(f"  Nome: {f['nome']}")
+            print(f"  Cargo: {f['cargo']}")
+            print(f"  Salário: R$ {f['salario']:.2f}")
+            print(f"  Data de Admissão: {f['data_admissao']}")
+            encontrado = True
+    if not encontrado:
+        print(f"\n Funcionário com nome '{nome_busca}' não encontrado.")
+
+
+def calcular_media_salarial(lista):
+    """Calcula e retorna a média salarial dos funcionários."""
+    if not lista:
+        print("\n Nenhum funcionário cadastrado para calcular a média.\n")
+        return 0
+    media = sum(f["salario"] for f in lista) / len(lista)
+    print(f"\n Média salarial dos funcionários: R$ {media:.2f}")
+    return media
+
+# Adicionando funcionários manualmente
+adicionar_funcionario(funcionarios, "Pedro de Souza", "Desenvolvedor Júnior", 5000.00, "2023-03-15")
+adicionar_funcionario(funcionarios, "Amanda S. Nogueira", "Analista de Sistemas", 7000.00, "2022-08-01")
+adicionar_funcionario(funcionarios, "Aldo Roberto de Souza", "Gerente de Projetos", 8000.00, "2021-05-20")
+
+# Listar todos os funcionários
+listar_funcionarios(funcionarios)
+
+# Buscar funcionário por nome
+buscar_funcionario_por_nome(funcionarios, "")
+
+# Calcular média salarial
+calcular_media_salarial(funcionarios)
